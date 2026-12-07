@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메일 요약 위젯 — 다운로드</title>
+<style>
+  :root { --bg:#0f1115; --card:#171a21; --line:#262a33; --text:#e7e9ee; --dim:#9aa1ad; --accent:#5b8cff; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#f6f7f9; --card:#fff; --line:#e3e6eb; --text:#16181d; --dim:#5d6470; --accent:#2f6bff; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:16px/1.65 "Pretendard","Malgun Gothic",system-ui,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:64px 22px 80px; }
+  h1 { font-size:34px; margin:0 0 6px; letter-spacing:-.5px; }
+  .lead { color:var(--dim); margin:0 0 34px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px; margin-bottom:18px; }
+  .dl { display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  .btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font-weight:600;
+         padding:13px 22px; border-radius:10px; }
+  .btn:hover { filter:brightness(1.08); }
+  .meta { color:var(--dim); font-size:14px; }
+  h2 { font-size:19px; margin:0 0 12px; }
+  ol, ul { margin:0; padding-left:22px; }
+  li { margin:4px 0; }
+  code { background:var(--line); padding:1px 6px; border-radius:5px; font-size:14px; }
+  a { color:var(--accent); }
+  .notes { white-space:pre-wrap; font-size:14px; color:var(--dim); max-height:260px; overflow:auto; margin-top:14px; }
+  footer { color:var(--dim); font-size:13px; margin-top:30px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>📬 메일 요약 위젯</h1>
+  <p class="lead">Gmail·네이버·학교 메일을 바탕화면 위젯 하나에서. AI가 요약하고 중요한 메일을 먼저 보여 줍니다.</p>
+
+  <div class="card">
+    <div class="dl">
+      <a class="btn" id="dl" href="https://github.com/LIM-YH/mail-widget/releases/latest">⬇ Windows용 다운로드</a>
+      <div class="meta" id="meta">최신 버전 정보를 불러오는 중…</div>
+    </div>
+    <div class="notes" id="notes" hidden></div>
+  </div>
+
+  <div class="card">
+    <h2>설치</h2>
+    <ol>
+      <li>받은 <code>MailWidget_Setup_x.x.x.exe</code>를 실행합니다. Python, Ollama는 따로 설치할 필요가 없습니다.</li>
+      <li>"Windows의 PC 보호" 창이 뜨면 <b>추가 정보 → 실행</b>을 누릅니다. (서명되지 않은 프로그램이라 뜨는 안내입니다)</li>
+      <li>위젯이 뜨면 메일 계정을 추가합니다. 네이버·Gmail은 앱 비밀번호가 필요합니다.</li>
+      <li>요약·번역을 쓰려면 우클릭 → 🧰 기능 → 🧠 AI 연결에서 Gemini 무료 키를 넣거나 Ollama를 고릅니다.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>업데이트</h2>
+    <ul>
+      <li>위젯이 하루 몇 번 새 버전을 확인하고, 바뀐 코드(수백 KB)만 받아 둡니다.</li>
+      <li>알림을 누르거나 다음 실행 때 자동으로 적용됩니다. 새 버전이 제대로 켜지지 않으면 이전 버전으로 되돌립니다.</li>
+      <li>바로 확인하려면 우클릭 → 🧰 기능 → 🔄 업데이트 확인.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>지우기</h2>
+    <p style="margin:0">Windows 설정 → 앱 → "메일 요약 위젯" 제거. 설정, 일정, 메모, 저장된 로그인 정보까지 함께 지워집니다.</p>
+  </div>
+
+  <footer>
+    <a href="https://github.com/LIM-YH/mail-widget">소스 코드</a> ·
+    <a href="https://github.com/LIM-YH/mail-widget/releases">모든 버전</a>
+  </footer>
+</main>
+<script>
+fetch("https://api.github.com/repos/LIM-YH/mail-widget/releases/latest")
+  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  .then(rel => {
+    const exe = rel.assets.find(a => /Setup.*\.exe$/i.test(a.name));
+    if (exe) document.getElementById("dl").href = exe.browser_download_url;
+    const mb = exe ? ` · ${(exe.size / 1048576).toFixed(0)} MB` : "";
+    const day = new Date(rel.published_at).toLocaleDateString("ko-KR");
+    document.getElementById("meta").textContent = `${rel.tag_name} · ${day}${mb} · Windows 10/11`;
+    if (rel.body) { const n = document.getElementById("notes"); n.textContent = rel.body; n.hidden = false; }
+  })
+  .catch(() => { document.getElementById("meta").textContent = "아직 올라온 버전이 없거나 정보를 불러오지 못했습니다. 버튼을 누르면 릴리스 페이지로 이동합니다."; });
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "accounts": [],
+  "mail": {
+    "unread_days": 3,
+    "brief_days": 1,
+    "max_unread": 30,
+    "max_brief": 40,
+    "max_body_chars": 3000,
+    "mark_read": true,
+    "primary_only": true,
+    "auto_translate": true
+  },
+  "engine": "none",
+  "engines": {
+    "ollama":    {"type": "ollama", "model": "qwen3:8b", "host": "http://localhost:11434", "think": false},
+    "anthropic": {"type": "anthropic", "model": "claude-haiku-5-5", "keyring": true, "api_key_env": "ANTHROPIC_API_KEY"},
+    "openai":    {"type": "openai", "model": "gpt-5-mini", "base_url": "https://api.openai.com/v1", "keyring": true, "api_key_env": "OPENAI_API_KEY"},
+    "lmstudio":  {"type": "openai", "model": "local-model", "base_url": "http://localhost:1234/v1", "api_key": "lm-studio"},
+    "custom":    {"type": "custom", "module": "my_engine", "class": "MyEngine", "base_model": "Qwen/Qwen3-8B", "lora_path": ""},
+    "gemini":    {"type": "gemini", "model": "auto", "keyring": true, "api_key_env": "GEMINI_API_KEY"},
+    "none":      {"type": "none"}
+  },
+  "user_context": "",
+  "refresh_minutes": 10,
+  "ui": {"pinned": false, "w": 420, "h": 780, "font_family": "Malgun Gothic", "font_size": 11, "ui_font": 10, "ui_scale": true,
+         "text_color": "#e6e6e6", "bg_color": "#181a20", "bg_alpha": 85,
+         "clock_size": 130, "clock_mode": "analog", "clock_locked": true, "pos_locked": false, "auto_scale": true,
+         "show": {"date": true, "cal": true, "clock": true, "brief": true, "imp": true, "unread": true, "sched": true}}
+}

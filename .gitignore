@@ -4,13 +4,18 @@ build/
 dist/
 *.spec
 mail_widget.ico
-# 비밀 정보 — 절대 올리지 않음
+
+# 개인 정보·로그인 정보 — 절대 올리지 않음
 credentials.json
 token*.json
 config.json
-*.cache.json
+settings.json
 cache*.json
-log.txt
-schedule.json
+contacts.json
+marks.json
 notes.json
-contacts*.json
+schedule.json
+log.txt
+web_cache/
+web_profile/
+update/

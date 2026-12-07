@@ -1,0 +1,47 @@
+# 태그(v2.3.1 등)를 올리면 Windows에서 설치 파일·업데이트 묶음을 만들어 GitHub Release에 올림
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: "1"
+      GCRED: ${{ secrets.GOOGLE_CREDENTIALS_JSON }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: 라이브러리 설치
+        run: pip install -r requirements.txt pyinstaller
+
+      - name: Inno Setup 설치
+        run: choco install innosetup -y --no-progress
+
+      - name: Gmail 앱 정보 넣기 (GOOGLE_CREDENTIALS_JSON 시크릿이 있을 때만)
+        if: env.GCRED != ''
+        shell: pwsh
+        run: Set-Content -Path credentials.json -Value $env:GCRED -Encoding utf8NoBOM
+
+      - name: 빌드
+        run: python build.py
+
+      - name: 릴리스 올리기
+        uses: softprops/action-gh-release@v2
+        with:
+          name: 메일 요약 위젯 ${{ github.ref_name }}
+          generate_release_notes: true
+          files: |
+            dist/MailWidget_Setup_*.exe
+            dist/update_*.zip
+            dist/latest.json
