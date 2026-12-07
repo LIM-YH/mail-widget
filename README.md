@@ -8,13 +8,11 @@
 ## 새 버전 배포하기 (개발자용)
 1. 코드를 고치고 `paths.py`의 `VERSION`을 올립니다. 예: `"2.3.0"` → `"2.3.1"`
 2. `requirements.txt`의 라이브러리를 바꿨을 때만 `base_version.txt`의 숫자를 1 올립니다.
-3. 커밋하고 같은 이름의 태그를 올립니다.
-   ```
-   git commit -am "v2.3.1"
-   git tag v2.3.1
-   git push origin main --tags
-   ```
-4. GitHub Actions가 Windows에서 빌드해 Release에 세 파일을 올립니다. 10분 정도 걸립니다.
+3. 커밋해서 `main`에 올립니다.
+4. GitHub 저장소 → **Releases → Draft a new release**
+   - **Choose a tag**에 `v2.3.1`처럼 `paths.py`의 VERSION 앞에 v를 붙여 새 태그를 입력합니다.
+   - **Generate release notes**를 누르고 **Publish release**를 누릅니다.
+5. GitHub Actions가 Windows에서 빌드해 그 Release에 세 파일을 올립니다. 10분 정도 걸립니다.
    - `MailWidget_Setup_<버전>.exe`: 새로 설치하는 사람용
    - `update_<버전>.zip`: 이미 설치한 사람용 코드 묶음 (수백 KB)
    - `latest.json`: 위젯이 확인하는 버전 정보
