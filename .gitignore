@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+mail_widget.ico
+# 비밀 정보 — 절대 올리지 않음
+credentials.json
+token*.json
+config.json
+*.cache.json
+cache*.json
+log.txt
+schedule.json
+notes.json
+contacts*.json
