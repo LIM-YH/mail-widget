@@ -13,7 +13,7 @@ from PySide6.QtWidgets import (QApplication, QDialog, QFileDialog, QFormLayout, 
                                QListWidget, QMessageBox, QPlainTextEdit, QPushButton, QTextBrowser, QVBoxLayout,
                                QWidget)
 
-from engines import pick_engine
+from engines import pick_translator
 from mail_sources import friendly_error, make_client
 from summarizer import is_foreign, translate
 from ui_parts import Job, app_icon
@@ -65,8 +65,8 @@ def html_of(m):
 
 
 def _engine(cfg, key=None):
-    """번역에 쓸 엔진: 고른 엔진 -> 요약 엔진 -> 연결된 다른 엔진"""
-    return pick_engine(cfg, key)[0]
+    """번역에 쓸 엔진: 고른 엔진 -> Gemini·Claude·OpenAI(키가 있으면) -> 요약 엔진"""
+    return pick_translator(cfg, key)
 
 
 def _job(owner, fn, ok, fail):

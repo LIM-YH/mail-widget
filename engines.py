@@ -175,7 +175,7 @@ class AnthropicEngine(Engine):
     def ping(self):
         return None if self.key else "Claude API 키가 없습니다. 설정 → 요약 엔진에서 입력하세요."
 
-    def __init__(self, model, api_key="", api_key_env="ANTHROPIC_API_KEY", max_tokens=1024, timeout=300, **_):
+    def __init__(self, model, api_key="", api_key_env="ANTHROPIC_API_KEY", max_tokens=4096, timeout=300, **_):
         self.model, self.max_tokens, self.timeout = model, max_tokens, timeout
         self.key = _key(api_key, api_key_env)
 
@@ -235,3 +235,17 @@ def pick_engine(cfg, prefer=None):
             return eng, ENGINE_LABEL.get(k, k), bool(prefer not in (None, "auto") and k != prefer)
         first_err = first_err or err
     raise RuntimeError("연결된 AI가 없습니다. 우클릭 → 🧰 기능 → 🧠 AI 연결에서 Gemini 무료 키를 넣어 주세요.")
+
+
+def pick_translator(cfg, prefer=None):
+    """번역용 엔진: 직접 고른 엔진이 있으면 그것, 없으면 번역을 잘하는 Gemini·Claude·OpenAI 중 키가 있는 것 먼저.
+    셋 다 없으면 요약 엔진(Ollama 등)"""
+    if prefer in (None, "auto"):
+        for k in ("gemini", "anthropic", "openai"):
+            try:
+                eng = make_engine(cfg, k) if k in cfg.get("engines", {}) else None
+            except Exception:
+                continue
+            if eng is not None and not eng.ping():
+                return eng
+    return pick_engine(cfg, prefer)[0]

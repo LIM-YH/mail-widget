@@ -4,7 +4,7 @@
 import json, os, sys
 from pathlib import Path
 
-VERSION = "2.3.1"
+VERSION = "2.3.2"
 KR_SERVICE = "mail-widget"  # Windows 자격 증명 관리자에 저장되는 이름
 FROZEN = getattr(sys, "frozen", False)
 APP_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))

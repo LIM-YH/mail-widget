@@ -1,7 +1,7 @@
 ; Inno Setup 스크립트 — build.py가 자동으로 실행함 (직접 열어서 Compile 해도 됨)
 ; 결과: dist\MailWidget_Setup_<버전>.exe
 #ifndef AppVer
-  #define AppVer "2.3.1"
+  #define AppVer "2.3.2"
 #endif
 
 [Setup]
