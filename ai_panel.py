@@ -68,6 +68,7 @@ def profile():
         _profile = QWebEngineProfile("mailwidget_ai")
         _profile.setPersistentStoragePath(str(data("web_profile")))
         _profile.setCachePath(str(data("web_cache")))
+        _profile.setHttpCacheMaximumSize(50 * 1024 * 1024)  # 웹 캐시 최대 50MB
         _profile.setPersistentCookiesPolicy(QWebEngineProfile.ForcePersistentCookies)
         _profile.setHttpUserAgent(UA)
         _profile.downloadRequested.connect(

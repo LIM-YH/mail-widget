@@ -1488,6 +1488,7 @@ class Widget(QWidget):
     def _mark(self, rec, on):
         """중요로 옮기기/빼기: 위젯에 기억 + 메일함에도 별표(⭐)"""
         self.marks[rec["id"]] = on
+        self.marks = dict(list(self.marks.items())[-500:])  # 최근 500개만 기억
         data("marks.json").write_text(json.dumps(self.marks), encoding="utf-8")
         if self.last_data:
             self._render(self.last_data, notify=False)
@@ -1627,7 +1628,24 @@ class Widget(QWidget):
                       + "</td></tr></table>")
         self.brief.setHtml(h)
 
+def _cleanup():
+    """쌓이는 파일 정리: 로그 1MB 넘으면 뒤쪽 200KB만 남김, 지난 실행의 임시 메일 파일 삭제"""
+    import glob, os, tempfile
+    log = data("log.txt")
+    try:
+        if log.exists() and log.stat().st_size > 1_000_000:
+            log.write_bytes(log.read_bytes()[-200_000:])
+    except OSError:
+        pass
+    for f in glob.glob(os.path.join(tempfile.gettempdir(), "mailwidget_*.html")):
+        try:
+            os.remove(f)
+        except OSError:
+            pass
+
+
 def main():
+    _cleanup()
     if sys.stdout is None:  # 아이콘(콘솔 없음)으로 실행할 때 오류를 log.txt로
         sys.stdout = sys.stderr = open(data("log.txt"), "a", encoding="utf-8", buffering=1)
     app = QApplication(sys.argv)
